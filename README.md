@@ -138,23 +138,25 @@ Attribution: Data by CoinGecko API. Every generated memo also ends with the line
 
 On the free GeckoTerminal tier, the top holders endpoint is not available. In that case the memo prints "not available on the free API tier" for holder distribution, and the top 10 concentration rule simply has no input and does not fire. Nothing is estimated or filled in.
 
-With a CoinGecko Analyst (Pro) key set as `COINGECKO_API_KEY`, the same code path, the same four endpoints, and the same memo format run against the CoinGecko Pro API, where the top holders data is expected to be available. The BONK demo in this repository was run on the free tier without a key.
+With a CoinGecko Analyst (Pro) key set as `COINGECKO_API_KEY`, the same code path, the same four endpoints, and the same memo format run against the CoinGecko Pro API, where the top holders data is expected to be available. The BONK demo in this repository was run on the CoinGecko Pro (Analyst) tier with a key, which is why its memo shows holder distribution.
 
 ## Tests
 
-The test file `tests/test_agent.py` contains three plain function tests, with no pytest dependency:
+The test file `tests/test_agent.py` contains five plain function tests, with no pytest dependency:
 
 - `test_mint_authority_flag`: a live mint authority produces a HIGH flag.
 - `test_clean_token_low`: a token with no authorities, 12 percent top 10 concentration, and $250,000 of pool liquidity produces a LOW flag and the summed liquidity value.
 - `test_fmt`: USD formatting for a large value and for a missing value.
+- `test_holder_stats_from_list`: holder percentages from the API list sum to the top 1 and top 10 shares.
+- `test_holder_concentration_flag`: a top 10 share of 50 percent or more produces a MEDIUM flag.
 
 Run them with plain Python, for example:
 
 ```bash
-python3 -c "import sys; sys.path.insert(0, 'tests'); import test_agent; test_agent.test_mint_authority_flag(); test_agent.test_clean_token_low(); test_agent.test_fmt(); print('all tests passed')"
+python3 -c "import sys; sys.path.insert(0, 'tests'); import test_agent; test_agent.test_mint_authority_flag(); test_agent.test_clean_token_low(); test_agent.test_fmt(); test_agent.test_holder_stats_from_list(); test_agent.test_holder_concentration_flag(); print('all tests passed')"
 ```
 
-Verified result on 8 December 2026: all three tests pass.
+Verified result on 10 December 2026: all five tests pass.
 
 ## Project layout
 
