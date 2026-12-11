@@ -164,8 +164,9 @@ Verified result on 10 December 2026: all five tests pass.
 src/tailcheck/client.py   CoinGecko Pro and GeckoTerminal client; each fetch returns data plus source URL
 src/tailcheck/agent.py    Memo builder and rule-based risk flags
 src/tailcheck/__main__.py CLI entry point: python -m tailcheck <solana-token-mint-address>
-tests/test_agent.py       Three plain function tests
-examples/bonk-memo.md     Full memo from the live BONK demo run on the free tier
+tests/test_agent.py       Five plain function tests
+examples/bonk-memo.md     Full memo from the live BONK demo run on the Pro (Analyst) tier
+examples/wif-memo.md      Full memo from the live WIF demo run
 .env.example              Configuration template; never commit a real key
 ```
 
@@ -173,7 +174,6 @@ examples/bonk-memo.md     Full memo from the live BONK demo run on the free tier
 
 The items below are plans, not features. They are not in the code today:
 
-- Plan: run the same memo against the CoinGecko Pro API with an Analyst key so holder distribution and the concentration rule are exercised live.
 - Plan: add more pool pages to the liquidity sum for tokens with many pools.
 - Plan: add more risk rules only where an API field provides direct evidence for them.
 
